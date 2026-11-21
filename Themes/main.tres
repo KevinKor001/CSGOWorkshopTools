@@ -98,6 +98,20 @@ corner_detail = 4
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hyb7c"]
 bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wmgg8"]
+bg_color = Color(0.29, 0.29, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r07wj"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_to5sq"]
+bg_color = Color(0.07353512, 0.1670092, 0.17090902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sj1xq"]
+bg_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_0mt1a"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0ra0"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
 
@@ -215,6 +229,12 @@ LineEdit/fonts/font = ExtResource("1_dt1p4")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_m4fr6")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_w7ijw")
 Panel/styles/panel = SubResource("StyleBoxFlat_hyb7c")
+PopupMenu/constants/icon_max_width = 16
+PopupMenu/styles/embedded_border = SubResource("StyleBoxFlat_wmgg8")
+PopupMenu/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_r07wj")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_to5sq")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_sj1xq")
+PopupMenu/styles/separator = SubResource("StyleBoxLine_0mt1a")
 ProgressBar/fonts/font = ExtResource("2_dn4vi")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_r0ra0")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_iw2p0")

@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://bsd5f7mk5xl8f"]
+
+[ext_resource type="Texture2D" uid="uid://bs5gdf8ngttws" path="res://icons/photo_add.png" id="1_to5sq"]
+[ext_resource type="Texture2D" uid="uid://b66mq0pd5o3ef" path="res://icons/plus.png" id="1_wmgg8"]
+[ext_resource type="Texture2D" uid="uid://sm73vkr4ejsc" path="res://icons/folder_explore.png" id="2_obap2"]
+[ext_resource type="Texture2D" uid="uid://bechhub3wxdlc" path="res://icons/stamp_pattern.png" id="3_4no65"]
+[ext_resource type="FontFile" uid="uid://bq6g3j27xbx3v" path="res://Fonts/Segoe UI Bold Italic.ttf" id="4_15xos"]
+[ext_resource type="Texture2D" uid="uid://dtaqyu24sofpl" path="res://icons/white_ruby.png" id="4_xyelw"]
+[ext_resource type="Texture2D" uid="uid://ce68wq533xm7p" path="res://icons/bricks.png" id="5_2wixn"]
+[ext_resource type="FontFile" uid="uid://ws4k4pkhqhav" path="res://Fonts/SpaceMono-Italic.ttf" id="5_g2erg"]
+[ext_resource type="Texture2D" uid="uid://pkm8trpo4kuc" path="res://icons/box_open.png" id="5_rjo8i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r35p6"]
+bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4no65"]
+bg_color = Color(0.1897483, 0.67189306, 0.1680183, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34407586, 0.34407574, 0.3440756, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 4
+
+[node name="Control" type="Control" unique_id=2137226426]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=53335885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1618931233]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer" unique_id=432569429]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r35p6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/Panel" unique_id=563456771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="MenuButton" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=153743196]
+layout_mode = 2
+text = "File"
+item_count = 9
+popup/item_0/text = "Decals"
+popup/item_0/id = 2
+popup/item_0/separator = true
+popup/item_1/text = "New Item"
+popup/item_1/icon = ExtResource("1_to5sq")
+popup/item_1/id = 0
+popup/item_2/text = "Open Item"
+popup/item_2/icon = ExtResource("2_obap2")
+popup/item_2/id = 1
+popup/item_3/text = "New Spray"
+popup/item_3/icon = ExtResource("3_4no65")
+popup/item_3/id = 3
+popup/item_4/text = "Open Spray"
+popup/item_4/icon = ExtResource("2_obap2")
+popup/item_4/id = 4
+popup/item_5/text = "Other"
+popup/item_5/id = 5
+popup/item_5/separator = true
+popup/item_6/text = "New Item Class"
+popup/item_6/icon = ExtResource("4_xyelw")
+popup/item_6/id = 6
+popup/item_7/text = "Open Item Class"
+popup/item_7/icon = ExtResource("2_obap2")
+popup/item_7/id = 7
+popup/item_8/text = "Export modified class"
+popup/item_8/icon = ExtResource("5_rjo8i")
+popup/item_8/id = 8
+
+[node name="MenuButton2" type="MenuButton" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=1117049644]
+layout_mode = 2
+text = "Tools
+"
+
+[node name="MenuButton3" type="MenuButton" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=1404885773]
+layout_mode = 2
+text = "Game"
+
+[node name="MenuButton4" type="MenuButton" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=1279272431]
+layout_mode = 2
+text = "Settings"
+expand_icon = true
+item_count = 1
+popup/item_0/text = "test1"
+popup/item_0/icon = ExtResource("1_wmgg8")
+popup/item_0/id = 0
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=2136249123]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=681279937]
+layout_mode = 2
+text = "Replace Class :"
+
+[node name="OptionButton" type="OptionButton" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=1030598874]
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_g2erg")
+selected = 2
+search_bar_enabled = true
+item_count = 3
+popup/item_0/text = "one"
+popup/item_0/id = 0
+popup/item_1/text = "ttwo"
+popup/item_1/id = 1
+popup/item_2/text = "threeeeeeeeeeeeeeee"
+popup/item_2/id = 2
+
+[node name="Preview" type="Button" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=430854669]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("4_15xos")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4no65")
+text = "Preview"
+icon = ExtResource("5_2wixn")
+alignment = 0
+expand_icon = true
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Panel/VBoxContainer" unique_id=48948568]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel3" type="Panel" parent="Panel/VBoxContainer/HSplitContainer" unique_id=1348352523]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer/HSplitContainer" unique_id=666438393]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer" unique_id=1641441502]
+layout_mode = 2

@@ -101,7 +101,10 @@ func _begin_game_ready_check() -> void:
 	if game_ready_check_active or current_project_path.is_empty():
 		return
 	game_ready_check_active = true
-	_show_startup_overlay(false)
+	if AppData.launchGameEnabled: 
+		_show_startup_overlay(false)
+	else:
+		_hide_startup_overlay()
 	while game_ready_check_active and not current_project_path.is_empty():
 		if await _send_ready_echo_once():
 			_hide_startup_overlay()
@@ -427,13 +430,13 @@ func load_project(project_path: String) -> bool:
 		if not _ensure_custom_music_directory():
 			print("Project loaded, but game launch skipped because custom_01 could not be created")
 			return false
-		_show_startup_overlay(false)
+		if AppData.launchGameEnabled: _show_startup_overlay(false)
 		open_game()
 		_begin_game_ready_check()
 		return true
 	print("Failed to load project from: ", config_path)
 	current_project_path = ""
-	_show_startup_overlay(true)
+	if AppData.launchGameEnabled: _show_startup_overlay(true)
 	return false
 
 func save_project() -> bool:
@@ -831,7 +834,7 @@ func _on_go_to_track_pressed(entry_name: String) -> void:
 func hot_reload_to_game() -> void:
 	print("[MusicEditor] === Starting Hot Reload ===")
 	preview_overlay_started_msec = Time.get_ticks_msec()
-	_show_startup_overlay(current_project_path.is_empty())
+	if AppData.launchGameEnabled: _show_startup_overlay(current_project_path.is_empty())
 	if audio_editor.visible and audio_editor.has_method("save_current_track_config"):
 		if not audio_editor.save_current_track_config():
 			print("[MusicEditor] Preview cancelled: active track config could not be saved")

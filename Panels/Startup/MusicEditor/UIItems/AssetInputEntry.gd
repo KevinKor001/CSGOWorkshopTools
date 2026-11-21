@@ -313,6 +313,8 @@ func _read_ffmpeg_progress() -> void:
 
 func _parse_duration_to_ms(duration: String) -> String:
 	# Duration format: HH:MM:SS.mmm
+			
+				
 	var parts = duration.split(":")
 	if parts.size() < 3:
 		return "0"

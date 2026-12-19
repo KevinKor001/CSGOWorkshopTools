@@ -14,6 +14,8 @@ var config = ConfigFile.new()
 @onready var override_class_check = $Panel/VBoxContainer/HSplitContainer/ConfigEditor/ScrollContainer/PackageConfig/CheckBox
 @onready var override_class_input = $Panel/VBoxContainer/HSplitContainer/ConfigEditor/ScrollContainer/PackageConfig/LineEdit2
 @onready var export_button = $Panel/VBoxContainer/HSplitContainer/ConfigEditor/ScrollContainer/PackageConfig/Button
+@onready var settings_button = $Panel/VBoxContainer/Panel/HBoxContainer/Settings
+@onready var settings_popup = $MusicEditorSettings
 @onready var startup_overlay: Panel = $Panel2
 @onready var overlay_label: Label = $Panel2/Label
 @onready var loading_animation: AnimationPlayer = $Panel2/AnimationPlayer
@@ -48,6 +50,9 @@ func _ready() -> void:
 	# Connect export button
 	export_button.pressed.connect(_on_export_button_pressed)
 	
+	# Connect settings button
+	settings_button.pressed.connect(_on_settings_button_pressed)
+	
 	# Connect to node exiting signal for cleanup
 	tree_exiting.connect(cleanup_on_editor_close)
 
@@ -77,6 +82,10 @@ func _on_save_shortcut() -> void:
 func _on_preview_shortcut() -> void:
 	print("[MusicEditor] Ctrl+U - Preview shortcut triggered")
 	hot_reload_to_game()
+
+func _on_settings_button_pressed() -> void:
+	print("[MusicEditor] Settings button pressed")
+	settings_popup.show()
 
 func _show_startup_overlay(show_load_project: bool) -> void:
 	startup_overlay.show()
@@ -251,7 +260,7 @@ func open_game():
 	if OS.get_name() == "Windows":
 		exe_path = exe_path.replace("/", "\\")
 
-	var args = ["-netconport", "2121", "-windowed", "-w", "1280", "-h", "720", "-novid", "-nojoy", "-insecure", "+name", "Dev", "-offline"]
+	var args = ["-netconport", "2121", "-windowed", "-w", "1280", "-h", "720", "-novid", "-nojoy", "-insecure", "+name", "WstDev","-nomm", "-offline"]
 
 	# On Windows, launch directly without Proton
 	if OS.get_name() == "Windows":

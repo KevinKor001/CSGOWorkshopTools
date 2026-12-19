@@ -161,6 +161,7 @@ icon = ExtResource("6_688yu")
 expand_icon = true
 
 [node name="MissingSDK" type="Panel" parent="Panel" unique_id=81639882]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -223,6 +224,34 @@ visible = false
 
 [node name="SetingsWindow" parent="." unique_id=321756169 instance=ExtResource("13_w5um0")]
 visible = false
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=95389982]
+oversampling_override = 1.0
+title = "Keep In Mind!!!"
+initial_position = 1
+size = Vector2i(793, 536)
+visible = true
+force_native = true
+dialog_text = "So , this is a really rushed release mostly as a patch to fix a security concern
+raised by the Supremacy team... As of now you should not be able to play online 
+while the UI might let you - you SHOULD NOT! be able to queue a match from the
+tools (Use official supremacy launcher to play), if you are still able to play create an
+issue or let us know on discord asap
+
+
+One more note!:
+As of this version (v1.1.5r) any error reguarding the game / missing VPKs / broken files
+should also be able to be diagnosed by the suprem team since its not an issue with
+the tools themselves due to the nature of how it works 
+(For Later versions suprem staff might not be able to assist)
+
+Whenever the game crashes or errors out and it has to do with your project or the tools
+a profiler will popup showing the crash report & what might have happened plus ways 
+to resolve the issue , in that case please make an issue or github or less prefered ask on Discord
+
+Lastly , While you can launch the sticker editor ... it is not functioning since i havent finished the logic
+to make it work , so stay tuned for the Sticker update"
+cancel_button_text = ""
 
 [connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer2/Button2" to="." method="_on_button_config_pressed"]
 [connection signal="pressed" from="Panel/MissingSDK/InstallToolchain" to="Panel/MissingSDK/InstallToolchain" method="_on_pressed"]

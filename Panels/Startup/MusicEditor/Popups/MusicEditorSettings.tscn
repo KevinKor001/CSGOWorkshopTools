@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cnvcbq5ekdo14"]
+
+[ext_resource type="Script" uid="uid://cyoe74vuviinq" path="res://Panels/Startup/MusicEditor/Popups/MusicEditorSettings.gd" id="1_settings"]
+
+[node name="Window" type="Window" unique_id=820852963]
+oversampling_override = 1.0
+title = "Music Editor Settings"
+position = Vector2i(0, 36)
+size = Vector2i(500, 500)
+script = ExtResource("1_settings")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1961223331]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=207072567]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1023484390]
+layout_mode = 2
+text = "Colors"
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=1402974250]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1668046927]
+layout_mode = 2
+text = "Soundwave Slice Color"
+
+[node name="soundwaveColor" type="ColorPickerButton" parent="ScrollContainer/VBoxContainer" unique_id=1981682828]
+layout_mode = 2
+text = "
+"
+
+[node name="Label3" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1041176406]
+layout_mode = 2
+text = "Syncpoint Start Color"
+
+[node name="syncpointStartColor" type="ColorPickerButton" parent="ScrollContainer/VBoxContainer" unique_id=971155301]
+layout_mode = 2
+text = "
+"
+
+[node name="Label4" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1758045276]
+layout_mode = 2
+text = "Syncpoint End Color"
+
+[node name="syncpointEndColor" type="ColorPickerButton" parent="ScrollContainer/VBoxContainer" unique_id=883678319]
+layout_mode = 2
+text = "
+"
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=577657642]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=650673188]
+layout_mode = 2
+text = "Syncpoint near (px)"
+
+[node name="syncpointNear" type="SpinBox" parent="ScrollContainer/VBoxContainer" unique_id=285874699]
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=994031176]
+layout_mode = 2
+
+[node name="commandoverride" type="CheckButton" parent="ScrollContainer/VBoxContainer" unique_id=276367411]
+layout_mode = 2
+text = "Override default ffmpeg command
+"
+
+[node name="ffmpeg_command" type="TextEdit" parent="ScrollContainer/VBoxContainer" unique_id=1943672759]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+placeholder_text = "ffmpeg.exe arg1 arg2 output.example"
+editable = false
+
+[node name="Button" type="Button" parent="." unique_id=1690324557]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -45.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Save Config"
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

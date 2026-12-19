@@ -82,6 +82,9 @@ var dragging_sync_point_index: int = -1
 
 func _ready() -> void:
 	_load_sync_point_settings()
+	_load_waveform_color()
+	# Add to group for settings access
+	add_to_group("audio_editor")
 	# Create audio player for playback
 	audio_player = AudioStreamPlayer.new()
 	add_child(audio_player)
@@ -308,16 +311,92 @@ func _sync_point_color(index: int, highlighted: bool = false) -> Color:
 	return point_color
 
 func _load_sync_point_settings() -> void:
-	sync_point_color_start = ProjectSettings.get_setting(
-		"music_editor/sync_point_color_start", DEFAULT_SYNC_POINT_COLOR_START)
-	sync_point_color_end = ProjectSettings.get_setting(
-		"music_editor/sync_point_color_end", DEFAULT_SYNC_POINT_COLOR_END)
-	sync_point_alpha = clampf(ProjectSettings.get_setting(
-		"music_editor/sync_point_alpha", DEFAULT_SYNC_POINT_ALPHA), 0.0, 1.0)
-	sync_point_hover_alpha = clampf(ProjectSettings.get_setting(
-		"music_editor/sync_point_hover_alpha", DEFAULT_SYNC_POINT_HOVER_ALPHA), 0.0, 1.0)
-	sync_point_near_distance = maxf(ProjectSettings.get_setting(
-		"music_editor/sync_point_near_distance", DEFAULT_SYNC_POINT_NEAR_DISTANCE), 0.0)
+	# Load from CSP data folder config file instead of ProjectSettings
+	var app_data = get_node("/root/AppData")
+	var settings_file = ""
+	if app_data and app_data.has_method("getToolDir"):
+		settings_file = app_data.getToolDir() + "/music_editor_settings.cfg"
+	else:
+		# Fallback to defaults if no AppData
+		_set_default_sync_point_settings()
+		return
+	
+	var config = ConfigFile.new()
+	var error = config.load(settings_file)
+	
+	if error != OK:
+		print("[audio_editor] No settings file found, using defaults")
+		_set_default_sync_point_settings()
+		return
+	
+	# Load settings from config file
+	if config.has_section_key("Colors", "syncpoint_start_color"):
+		sync_point_color_start = config.get_value("Colors", "syncpoint_start_color")
+	else:
+		sync_point_color_start = DEFAULT_SYNC_POINT_COLOR_START
+	
+	if config.has_section_key("Colors", "syncpoint_end_color"):
+		sync_point_color_end = config.get_value("Colors", "syncpoint_end_color")
+	else:
+		sync_point_color_end = DEFAULT_SYNC_POINT_COLOR_END
+	
+	sync_point_alpha = clampf(config.get_value("SyncPoint", "alpha", DEFAULT_SYNC_POINT_ALPHA), 0.0, 1.0)
+	sync_point_hover_alpha = clampf(config.get_value("SyncPoint", "hover_alpha", DEFAULT_SYNC_POINT_HOVER_ALPHA), 0.0, 1.0)
+	sync_point_near_distance = maxf(config.get_value("SyncPoint", "near", DEFAULT_SYNC_POINT_NEAR_DISTANCE), 0.0)
+
+func _set_default_sync_point_settings() -> void:
+	sync_point_color_start = DEFAULT_SYNC_POINT_COLOR_START
+	sync_point_color_end = DEFAULT_SYNC_POINT_COLOR_END
+	sync_point_alpha = DEFAULT_SYNC_POINT_ALPHA
+	sync_point_hover_alpha = DEFAULT_SYNC_POINT_HOVER_ALPHA
+	sync_point_near_distance = DEFAULT_SYNC_POINT_NEAR_DISTANCE
+
+func _load_waveform_color() -> void:
+	# Load waveform color from CSP data folder config file
+	var app_data = get_node("/root/AppData")
+	var settings_file = ""
+	if app_data and app_data.has_method("getToolDir"):
+		settings_file = app_data.getToolDir() + "/music_editor_settings.cfg"
+	else:
+		return
+	
+	var config = ConfigFile.new()
+	var error = config.load(settings_file)
+	
+	if error != OK:
+		return
+	
+	if config.has_section_key("Colors", "soundwave_color"):
+		var color = config.get_value("Colors", "soundwave_color")
+		if waveform:
+			waveform.waveform_color = color
+			waveform.queue_redraw()
+
+func _save_sync_point_settings() -> void:
+	# Save to CSP data folder config file instead of ProjectSettings
+	var app_data = get_node("/root/AppData")
+	var settings_file = ""
+	if app_data and app_data.has_method("getToolDir"):
+		settings_file = app_data.getToolDir() + "/music_editor_settings.cfg"
+	else:
+		print("[audio_editor] Could not get settings file path")
+		return
+	
+	var config = ConfigFile.new()
+	config.load(settings_file)
+	
+	# Save sync point settings
+	config.set_value("Colors", "syncpoint_start_color", sync_point_color_start)
+	config.set_value("Colors", "syncpoint_end_color", sync_point_color_end)
+	config.set_value("SyncPoint", "alpha", sync_point_alpha)
+	config.set_value("SyncPoint", "hover_alpha", sync_point_hover_alpha)
+	config.set_value("SyncPoint", "near", sync_point_near_distance)
+	
+	var error = config.save(settings_file)
+	if error == OK:
+		print("[audio_editor] Sync point settings saved")
+	else:
+		print("[audio_editor] Error saving sync point settings: ", error)
 
 func _refresh_sync_point_ui() -> void:
 	for child in waveform_panel.get_children():
@@ -738,6 +817,45 @@ func _find_entry_end(content: String, entry_start: int) -> int:
 			if depth == 0:
 				return i
 	return -1
+
+# Settings methods called by MusicEditorSettings
+func set_waveform_color(color: Color) -> void:
+	print("[audio_editor] Setting waveform color: ", color)
+	if waveform:
+		waveform.waveform_color = color
+		waveform.queue_redraw()
+	_save_waveform_color(color)
+
+func _save_waveform_color(color: Color) -> void:
+	# Save waveform color to CSP data folder config file
+	var app_data = get_node("/root/AppData")
+	var settings_file = ""
+	if app_data and app_data.has_method("getToolDir"):
+		settings_file = app_data.getToolDir() + "/music_editor_settings.cfg"
+	else:
+		print("[audio_editor] Could not get settings file path")
+		return
+	
+	var config = ConfigFile.new()
+	config.load(settings_file)
+	config.set_value("Colors", "soundwave_color", color)
+	var error = config.save(settings_file)
+	if error == OK:
+		print("[audio_editor] Waveform color saved")
+	else:
+		print("[audio_editor] Error saving waveform color: ", error)
+
+func set_sync_point_colors(start_color: Color, end_color: Color) -> void:
+	print("[audio_editor] Setting sync point colors: ", start_color, ", ", end_color)
+	sync_point_color_start = start_color
+	sync_point_color_end = end_color
+	_save_sync_point_settings()
+	_update_sync_point_positions()
+
+func set_sync_point_near_distance(distance: float) -> void:
+	print("[audio_editor] Setting sync point near distance: ", distance)
+	sync_point_near_distance = distance
+	_save_sync_point_settings()
 
 func _find_music_entry_start(content: String, config_key: String) -> int:
 	var lower_content = content.to_lower()

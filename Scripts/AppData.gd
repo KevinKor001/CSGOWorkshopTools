@@ -39,6 +39,19 @@ func getFFmpegPath() -> String:
 		# On Linux, assume ffmpeg is in PATH
 		return "ffmpeg"
 
+var ffmpeg_override_enabled: bool = false
+var ffmpeg_override_command: String = ""
+
+func set_ffmpeg_override(enabled: bool, command: String) -> void:
+	ffmpeg_override_enabled = enabled
+	ffmpeg_override_command = command
+	print("[AppData] FFmpeg override set: enabled=", enabled, ", command=", command)
+
+func get_ffmpeg_command() -> String:
+	if ffmpeg_override_enabled and not ffmpeg_override_command.is_empty():
+		return ffmpeg_override_command
+	return "ffmpeg"
+
 func detectCSGOPath() -> String:
 	if OS.get_name() == "Windows":
 		# Windows: Look for Steam and find CSGO in library folders

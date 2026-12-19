@@ -1,0 +1,24 @@
+<root>
+	<styles>
+    <include src="file://{resources}/styles/gamestyles.css" />
+    <include src="file://{resources}/styles/popups/popups_shared.css" />
+    <include src="file://{resources}/styles/popups/popup_generic.css" />
+  </styles>
+
+  <Panel class="PopupPanel Hidden" defaultfocus="Button0" popupbackground="dim">
+    <Label id="TitleLabel" class="PopupTitle" text="Cannot join official supremacy matchmaking!"/>
+
+		<Panel class="MessagePanel" >
+      <Panel class="ImageContainer" >
+      </Panel>
+
+			<Label id="MessageLabel" allowrawtext="true" html="true" text="You have launched the game from the supremacy workshop tools or outside of the supremacy launcher. Your game files have a very high possibillity of beeing modified - thus you are NOT allowed to join public matchmaking!<br><br>If you want to play on official servers please start the game through the official supremacy launcher. If you still are encountering issues contact us on discord"/>
+		</Panel>
+
+    <Panel id="ButtonContainer" class="PopupButtonRow">
+      <Button id="Button0" class="PopupButton" onactivate="UiToolkitAPI.CloseAllPopups()">
+        <Label text="#SFUI_OK"/>
+      </Button>
+    </Panel>
+  </Panel>
+</root>

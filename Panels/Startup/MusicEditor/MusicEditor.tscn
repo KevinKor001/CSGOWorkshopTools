@@ -19,13 +19,13 @@
 [ext_resource type="Texture2D" uid="uid://cnn06no82y4m7" path="res://icons/extension_jpg.png" id="16_32nnf"]
 [ext_resource type="Script" uid="uid://dn0a735mr7v8h" path="res://Panels/Startup/MusicEditor/sync_point_list.gd" id="17_sync_list"]
 [ext_resource type="Texture2D" uid="uid://cws83rdumopbk" path="res://icons/cd_go.png" id="18_3bc6y"]
-[ext_resource type="Texture2D" uid="uid://dh1vy5sudbrfp" path="res://icons/keyboard-input-icons/key-ctrl-outlined.png" id="18_voo8n"]
+[ext_resource type="Texture2D" uid="uid://bddoge63466m6" path="res://icons/keyboard-input-icons/key-ctrl.png" id="18_voo8n"]
 [ext_resource type="FontFile" uid="uid://cf1svpg7gfukx" path="res://Fonts/Segoe UI Bold.ttf" id="19_kh1qo"]
-[ext_resource type="Texture2D" uid="uid://d0186ph13cr70" path="res://icons/keyboard-input-icons/key-s-outlined.png" id="19_qd5oh"]
-[ext_resource type="Texture2D" uid="uid://c0pavm4mlwjso" path="res://icons/keyboard-input-icons/key-u-outlined.png" id="20_q4kku"]
-[ext_resource type="Texture2D" uid="uid://bfj0rsijhawwe" path="res://icons/point_090.png" id="20_xcs4v"]
-[ext_resource type="Texture2D" uid="uid://bqubsg1a32nxy" path="res://icons/keyboard-input-icons/key-e-outlined.png" id="21_3bc6y"]
-[ext_resource type="Texture2D" uid="uid://b17762gtjhht7" path="res://icons/keyboard-input-icons/key-del-outlined.png" id="22_x6g7w"]
+[ext_resource type="Texture2D" uid="uid://nknml2e8j1w" path="res://icons/keyboard-input-icons/key-s.png" id="19_qd5oh"]
+[ext_resource type="Texture2D" uid="uid://c5k151r0mbcga" path="res://icons/keyboard-input-icons/key-u.png" id="20_q4kku"]
+[ext_resource type="PackedScene" uid="uid://cnvcbq5ekdo14" path="res://Panels/Startup/MusicEditor/Popups/MusicEditorSettings.tscn" id="20_settings"]
+[ext_resource type="Texture2D" uid="uid://dj2w71yolwt5r" path="res://icons/keyboard-input-icons/key-e.png" id="21_3bc6y"]
+[ext_resource type="Texture2D" uid="uid://b1bdw12b0u73r" path="res://icons/keyboard-input-icons/key-del.png" id="22_x6g7w"]
 [ext_resource type="Texture2D" uid="uid://bet2aqsd3ja6t" path="res://icons/mouse-input-icons/mouse-left-outlined.png" id="23_760xr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x347m"]
@@ -173,7 +173,7 @@ icon = ExtResource("4_b2mwd")
 alignment = 0
 expand_icon = true
 
-[node name="NewMusicKit4" type="Button" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=2078102865]
+[node name="Settings" type="Button" parent="Panel/VBoxContainer/Panel/HBoxContainer" unique_id=2078102865]
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -198,8 +198,8 @@ script = ExtResource("6_hajql")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-split_offsets = PackedInt32Array(-650)
-split_offset = -650
+split_offsets = PackedInt32Array(-554)
+split_offset = -554
 
 [node name="AssetPanel" type="Panel" parent="Panel/VBoxContainer/HSplitContainer" unique_id=236613349]
 custom_minimum_size = Vector2(200, 0)
@@ -225,7 +225,6 @@ size_flags_vertical = 3
 column_titles_visible = true
 
 [node name="AudioEditor" type="Panel" parent="Panel/VBoxContainer/HSplitContainer" unique_id=1421632424]
-visible = false
 custom_minimum_size = Vector2(650, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -263,7 +262,6 @@ size_flags_vertical = 3
 stretch_mode = 4
 script = ExtResource("8_wcrae")
 audio_stream = ExtResource("11_5f0eb")
-waveform_color = Color(0.8611158, 0.48500007, 1.92523e-07, 1)
 background_color = Color(0.043039158, 0.04303915, 0.04303915, 1)
 
 [node name="Panel" type="Panel" parent="Panel/VBoxContainer/HSplitContainer/AudioEditor/VBoxContainer/Panel/ScrollContainer/TextureRect" unique_id=1193938098]
@@ -551,6 +549,7 @@ size_flags_horizontal = 3
 script = ExtResource("17_sync_list")
 
 [node name="ConfigEditor" type="Panel" parent="Panel/VBoxContainer/HSplitContainer" unique_id=498461100]
+visible = false
 custom_minimum_size = Vector2(650, 0)
 layout_mode = 2
 
@@ -602,7 +601,6 @@ text = "Package Muisc Kit as Zip"
 icon = ExtResource("18_3bc6y")
 
 [node name="game_music_sounds" type="VBoxContainer" parent="Panel/VBoxContainer/HSplitContainer/ConfigEditor/ScrollContainer" unique_id=1556411024]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -619,7 +617,7 @@ placeholder_text = "Epic Cool Musisk Kit"
 use_native_dialog = true
 
 [node name="Panel2" type="Panel" parent="Panel/VBoxContainer" unique_id=1044304998]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_voo8n")
 
@@ -656,10 +654,11 @@ layout_mode = 2
 text = "Save "
 
 [node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/Panel2/HBoxContainer/Control/HBoxContainer" unique_id=2060791263]
-custom_minimum_size = Vector2(40, 0)
+custom_minimum_size = Vector2(40, 13.02)
 layout_mode = 2
 texture = ExtResource("18_voo8n")
-expand_mode = 5
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Label3" type="Label" parent="Panel/VBoxContainer/Panel2/HBoxContainer/Control/HBoxContainer" unique_id=380793010]
 layout_mode = 2
@@ -847,7 +846,9 @@ text = "Create / Load A project first !!!!
 layout_mode = 0
 offset_right = 150.0
 offset_bottom = 88.0
-texture = ExtResource("20_xcs4v")
+
+[node name="MusicEditorSettings" parent="." unique_id=820852964 instance=ExtResource("20_settings")]
+visible = false
 
 [connection signal="pressed" from="Panel/VBoxContainer/Panel/HBoxContainer/NewMusicProject" to="." method="_on_new_music_kit_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Panel/HBoxContainer/OpenProject" to="." method="_on_open_project_pressed"]
